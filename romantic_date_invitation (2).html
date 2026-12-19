@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#170f16">
+<title>Одно особенное приглашение</title>
+<style>
+:root{--bg:#170f16;--rose:#e9a9b8;--cream:#fff4ec;--muted:#cbb7bd}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 15%,#54313e 0,#281923 42%,#100c12 100%);display:grid;place-items:center;overflow:hidden}
+body:before,body:after{content:"";position:fixed;width:330px;height:330px;border:1px solid #e9a9b822;border-radius:50%;pointer-events:none}
+body:before{top:-190px;left:-120px}body:after{bottom:-220px;right:-120px}
+.card{width:min(92vw,620px);padding:clamp(28px,7vw,64px) clamp(22px,6vw,58px);text-align:center;border:1px solid #e9a9b84d;background:linear-gradient(145deg,#ffffff0d,#ffffff04);box-shadow:0 25px 90px #0008;backdrop-filter:blur(8px);border-radius:4px;position:relative}
+.eyebrow{font:10px/1.5 Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--rose)}
+.ornament{font-size:25px;color:var(--rose);margin:20px 0 16px}
+h1{font-size:clamp(34px,8vw,58px);line-height:1.06;font-weight:normal;margin:0 0 18px}
+p{font-size:clamp(15px,3.5vw,18px);line-height:1.7;color:var(--muted);margin:0 auto;max-width:420px}
+.question{font-size:clamp(20px,4.5vw,27px);color:var(--cream);margin:30px 0 26px}
+.actions{display:flex;justify-content:center;align-items:center;gap:14px;min-height:58px;position:relative;flex-wrap:wrap}
+button{font:12px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;padding:16px 27px;border-radius:2px;cursor:pointer;transition:transform .2s,background .2s}
+#yes{background:var(--rose);border:1px solid var(--rose);color:#24131a}
+#yes:hover{transform:translateY(-2px);background:#f3c1cc}
+#no{background:transparent;border:1px solid #e9a9b87a;color:var(--cream);position:relative}
+.small{font:10px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#a98f99;margin-top:35px}
+.hidden{display:none}
+.heart{position:fixed;bottom:-30px;color:#e9a9b8aa;animation:float 9s linear infinite;pointer-events:none}
+@keyframes float{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+input{background:#ffffff0b;border:1px solid #e9a9b866;color:var(--cream);padding:13px 15px;font:15px Georgia;width:min(100%,240px);margin:18px 0}
+input::-webkit-calendar-picker-indicator{filter:invert(1)}
+#success h1{font-size:clamp(32px,7vw,50px)}
+.signature{font-style:italic;color:var(--rose);margin-top:25px}
+</style>
+</head>
+<body>
+<main class="card">
+  <section id="invite">
+    <div class="eyebrow">для Жансаи · маленькое приглашение</div>
+    <div class="ornament">✦　♡　✦</div>
+    <h1>Жансая,<br>есть одна идея…</h1>
+    <p>Мне кажется, один вечер может стать особенным — если провести его вместе, Жансая.</p>
+    <div class="question">Пойдёшь со мной на свидание?</div>
+    <div class="actions">
+      <button id="yes">Да, с удовольствием ♥</button>
+      <button id="no">Нет</button>
+    </div>
+    <div class="small">без спешки · с улыбкой · вдвоём</div>
+  </section>
+  <section id="success" class="hidden">
+    <div class="eyebrow">кажется, вечер уже стал лучше</div>
+    <div class="ornament">♡</div>
+    <h1>Тогда это<br>свидание!</h1>
+    <p>Выбери день, а обо всём остальном я позабочусь.</p>
+    <input id="date" type="date" aria-label="Выбери дату свидания">
+    <p id="dateNote"></p>
+    <div class="signature">Очень жду нашей встречи ✨</div>
+  </section>
+</main>
+<script>
+const no=document.getElementById('no');
+const yes=document.getElementById('yes');
+const invite=document.getElementById('invite');
+const success=document.getElementById('success');
+function escapeNo(){
+  const card=document.querySelector('.card').getBoundingClientRect();
+  const btn=no.getBoundingClientRect();
+  const maxX=Math.max(0,Math.min(window.innerWidth-btn.width-20,card.right-btn.width));
+  const minX=Math.max(10,Math.min(card.left, maxX));
+  const x=minX+Math.random()*Math.max(1,maxX-minX);
+  const y=80+Math.random()*Math.max(20,window.innerHeight-btn.height-120);
+  no.style.position='fixed';no.style.left=x+'px';no.style.top=y+'px';no.style.zIndex=5;
+}
+no.addEventListener('pointerenter',escapeNo);
+no.addEventListener('touchstart',e=>{e.preventDefault();escapeNo()},{passive:false});
+no.addEventListener('click',e=>{e.preventDefault();escapeNo()});
+yes.addEventListener('click',()=>{
+ invite.classList.add('hidden');success.classList.remove('hidden');
+ for(let i=0;i<18;i++){const h=document.createElement('span');h.className='heart';h.textContent=Math.random()>.5?'♥':'♡';h.style.left=Math.random()*100+'vw';h.style.animationDelay=Math.random()*5+'s';h.style.fontSize=(12+Math.random()*20)+'px';document.body.appendChild(h);}
+});
+document.getElementById('date').addEventListener('change',e=>{
+ const d=e.target.value;if(!d)return;
+ const [y,m,day]=d.split('-');document.getElementById('dateNote').textContent=`Записано: ${day}.${m}.${y} ♥`;
+});
+</script>
+</body>
+</html>
