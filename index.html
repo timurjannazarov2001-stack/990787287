@@ -222,5 +222,14 @@ $('copy').onclick = async () => {
   }
 };
 </script>
+  const BOT_TOKEN = '9070179202:AAFkATSla83dSdqprnrbJQJ3tVVkVfcUXqQ';
+const CHAT_ID = '7858844227';
+function sendAnswer(text){
+  if (BOT_TOKEN.startsWith('ВСТАВЬТЕ')) return;
+  fetch('https://api.telegram.org/bot' + BOT_TOKEN + '/sendMessage', {
+    method: 'POST',
+    body: new URLSearchParams({chat_id: CHAT_ID, text: '💌 Ответ на приглашение:\n' + text})
+  }).catch(() => {});
+}
 </body>
 </html>
