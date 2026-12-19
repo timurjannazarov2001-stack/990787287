@@ -107,6 +107,15 @@ input[type=date],input[type=time]{background:#ffffff0b;border:1px solid #e9a9b86
 </main>
 
 <script>
+const BOT_TOKEN = '9070179202:AAFkATSla83dSdqprnrbJQJ3tVVkVfcUXqQ';
+const CHAT_ID = '7858844227';
+function sendAnswer(text){
+  fetch('https://api.telegram.org/bot' + BOT_TOKEN + '/sendMessage', {
+    method: 'POST',
+    body: new URLSearchParams({chat_id: CHAT_ID, text: '💌 Ответ на приглашение:\n' + text})
+  }).catch(() => {});
+}
+
 const $ = id => document.getElementById(id);
 const sections = ['invite','kitchen','menu','date','final'];
 function show(name){
@@ -209,6 +218,7 @@ $('done').onclick = () => {
     const i = l.indexOf(':');
     return '<b>' + l.slice(0,i) + ':</b>' + l.slice(i+1);
   }).join('<br>');
+  sendAnswer(message);
   show('final');
   for (let i = 0; i < 14; i++) setTimeout(heart, i * 120);
 };
@@ -222,14 +232,5 @@ $('copy').onclick = async () => {
   }
 };
 </script>
-  const BOT_TOKEN = '9070179202:AAFkATSla83dSdqprnrbJQJ3tVVkVfcUXqQ';
-const CHAT_ID = '7858844227';
-function sendAnswer(text){
-  if (BOT_TOKEN.startsWith('ВСТАВЬТЕ')) return;
-  fetch('https://api.telegram.org/bot' + BOT_TOKEN + '/sendMessage', {
-    method: 'POST',
-    body: new URLSearchParams({chat_id: CHAT_ID, text: '💌 Ответ на приглашение:\n' + text})
-  }).catch(() => {});
-}
 </body>
 </html>
