@@ -8,79 +8,219 @@
 <style>
 :root{--bg:#170f16;--rose:#e9a9b8;--cream:#fff4ec;--muted:#cbb7bd}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 15%,#54313e 0,#281923 42%,#100c12 100%);display:grid;place-items:center;overflow:hidden}
-body:before,body:after{content:"";position:fixed;width:330px;height:330px;border:1px solid #e9a9b822;border-radius:50%;pointer-events:none}
-body:before{top:-190px;left:-120px}body:after{bottom:-220px;right:-120px}
-.card{width:min(92vw,620px);padding:clamp(28px,7vw,64px) clamp(22px,6vw,58px);text-align:center;border:1px solid #e9a9b84d;background:linear-gradient(145deg,#ffffff0d,#ffffff04);box-shadow:0 25px 90px #0008;backdrop-filter:blur(8px);border-radius:4px;position:relative}
-.eyebrow{font:10px/1.5 Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--rose)}
-.ornament{font-size:25px;color:var(--rose);margin:20px 0 16px}
-h1{font-size:clamp(34px,8vw,58px);line-height:1.06;font-weight:normal;margin:0 0 18px}
-p{font-size:clamp(15px,3.5vw,18px);line-height:1.7;color:var(--muted);margin:0 auto;max-width:420px}
-.question{font-size:clamp(20px,4.5vw,27px);color:var(--cream);margin:30px 0 26px}
-.actions{display:flex;justify-content:center;align-items:center;gap:14px;min-height:58px;position:relative;flex-wrap:wrap}
-button{font:12px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;padding:16px 27px;border-radius:2px;cursor:pointer;transition:transform .2s,background .2s}
-#yes{background:var(--rose);border:1px solid var(--rose);color:#24131a}
-#yes:hover{transform:translateY(-2px);background:#f3c1cc}
-#no{background:transparent;border:1px solid #e9a9b87a;color:var(--cream);position:relative}
-.small{font:10px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#a98f99;margin-top:35px}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 20% 10%,#3a1f34,var(--bg) 60%)}
+.card{width:min(94vw,620px);padding:clamp(24px,6vw,56px) clamp(18px,5vw,48px);text-align:center;border:1px solid #e9a9b855;border-radius:20px;background:#ffffff08;backdrop-filter:blur(6px)}
+.eyebrow{font:10px/1.5 Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--rose)}
+.ornament{font-size:25px;color:var(--rose);margin:16px 0}
+h1{font-size:clamp(30px,8vw,52px);line-height:1.08;font-weight:normal;margin:0 0 16px}
+h2{font-size:clamp(24px,6vw,36px);font-weight:normal;margin:0 0 12px}
+p{font-size:clamp(15px,3.5vw,18px);line-height:1.7;color:var(--muted);margin:0 auto 10px;max-width:420px}
+.question{font-size:clamp(20px,4.5vw,26px);margin:24px 0}
+.photo{display:block;width:min(70%,260px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid var(--rose);margin:0 auto 18px}
+.actions{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;min-height:58px}
+button{font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:15px 24px;border-radius:3px;cursor:pointer;border:1px solid var(--rose);color:var(--cream);background:transparent;transition:.2s}
+button.main{background:var(--rose);color:#24131a;font-weight:bold}
+button.main:active{transform:scale(.97)}
+button:disabled{opacity:.4}
 .hidden{display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.opt{padding:18px 10px;border:1px solid #e9a9b866;border-radius:12px;background:#ffffff0a;cursor:pointer;font-size:16px;user-select:none;transition:.2s}
+.opt .e{display:block;font-size:34px;margin-bottom:6px}
+.opt.on{background:#e9a9b8;color:#24131a;border-color:var(--rose)}
+.big{padding:26px 10px}
+.small{font:10px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#a98f99;margin-top:26px}
+input[type=date],input[type=time]{background:#ffffff0b;border:1px solid #e9a9b866;color:var(--cream);padding:13px 15px;font:15px Georgia;border-radius:3px;width:min(100%,260px);margin:6px 0;color-scheme:dark}
+.summary{text-align:left;background:#ffffff0a;border:1px solid #e9a9b844;border-radius:12px;padding:14px 18px;margin:16px auto;max-width:420px;line-height:1.7;font-size:16px}
+.signature{font-style:italic;color:var(--rose);margin-top:20px}
+#music{position:fixed;top:12px;right:12px;padding:10px 14px;font-size:18px;border-radius:50%;z-index:5}
 .heart{position:fixed;bottom:-30px;color:#e9a9b8aa;animation:float 9s linear infinite;pointer-events:none}
 @keyframes float{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
-input{background:#ffffff0b;border:1px solid #e9a9b866;color:var(--cream);padding:13px 15px;font:15px Georgia;width:min(100%,240px);margin:18px 0}
-input::-webkit-calendar-picker-indicator{filter:invert(1)}
-#success h1{font-size:clamp(32px,7vw,50px)}
-.signature{font-style:italic;color:var(--rose);margin-top:25px}
 </style>
 </head>
 <body>
+<audio id="bgm" src="music.mp3" loop preload="none"></audio>
+<button id="music" class="hidden" aria-label="Музыка">🎵</button>
+
 <main class="card">
+
   <section id="invite">
     <div class="eyebrow">для Жансаи · маленькое приглашение</div>
-    <div class="ornament">✦　♡　✦</div>
+    <div class="ornament">✦ ♡ ✦</div>
+    <img class="photo" id="photo" src="photo.jpg" alt="" onerror="this.style.display='none'">
     <h1>Жансая,<br>есть одна идея…</h1>
     <p>Мне кажется, один вечер может стать особенным — если провести его вместе, Жансая.</p>
     <div class="question">Пойдёшь со мной на свидание?</div>
     <div class="actions">
-      <button id="yes">Да, с удовольствием ♥</button>
+      <button id="yes" class="main">Да, с удовольствием ♥</button>
       <button id="no">Нет</button>
     </div>
     <div class="small">без спешки · с улыбкой · вдвоём</div>
   </section>
-  <section id="success" class="hidden">
-    <div class="eyebrow">кажется, вечер уже стал лучше</div>
+
+  <section id="kitchen" class="hidden">
+    <div class="eyebrow">ура, это свидание!</div>
     <div class="ornament">♡</div>
-    <h1>Тогда это<br>свидание!</h1>
-    <p>Выбери день, а обо всём остальном я позабочусь.</p>
-    <input id="date" type="date" aria-label="Выбери дату свидания">
-    <p id="dateNote"></p>
+    <h2>Что будем есть?</h2>
+    <p>Выбери кухню, а потом блюда, которые хочется попробовать.</p>
+    <div class="grid">
+      <div class="opt big" data-k="fast"><span class="e">🍔</span>Фастфуд</div>
+      <div class="opt big" data-k="jp"><span class="e">🍣</span>Японская кухня</div>
+    </div>
+  </section>
+
+  <section id="menu" class="hidden">
+    <div class="eyebrow" id="menuTitle"></div>
+    <div class="ornament">✦</div>
+    <h2>Выбери блюда</h2>
+    <p>Можно выбрать несколько.</p>
+    <div class="grid" id="dishes"></div>
+    <div class="actions">
+      <button id="back">← Назад</button>
+      <button id="toDate" class="main" disabled>Дальше</button>
+    </div>
+  </section>
+
+  <section id="date" class="hidden">
+    <div class="eyebrow">почти готово</div>
+    <div class="ornament">♡</div>
+    <h2>Когда встретимся?</h2>
+    <p>Выбери день и время, а об остальном я позабочусь.</p>
+    <input id="d" type="date" aria-label="Дата"><br>
+    <input id="t" type="time" aria-label="Время" value="19:00">
+    <div class="actions" style="margin-top:14px">
+      <button id="done" class="main" disabled>Готово ♥</button>
+    </div>
+  </section>
+
+  <section id="final" class="hidden">
+    <div class="eyebrow">всё решено</div>
+    <div class="ornament">♡</div>
+    <h2>Тогда это свидание!</h2>
+    <div class="summary" id="sum"></div>
+    <div class="actions">
+      <button id="copy" class="main">Скопировать ответ</button>
+    </div>
+    <p id="copied" style="margin-top:10px"></p>
     <div class="signature">Очень жду нашей встречи ✨</div>
   </section>
+
 </main>
+
 <script>
-const no=document.getElementById('no');
-const yes=document.getElementById('yes');
-const invite=document.getElementById('invite');
-const success=document.getElementById('success');
-function escapeNo(){
-  const card=document.querySelector('.card').getBoundingClientRect();
-  const btn=no.getBoundingClientRect();
-  const maxX=Math.max(0,Math.min(window.innerWidth-btn.width-20,card.right-btn.width));
-  const minX=Math.max(10,Math.min(card.left, maxX));
-  const x=minX+Math.random()*Math.max(1,maxX-minX);
-  const y=80+Math.random()*Math.max(20,window.innerHeight-btn.height-120);
-  no.style.position='fixed';no.style.left=x+'px';no.style.top=y+'px';no.style.zIndex=5;
+const $ = id => document.getElementById(id);
+const sections = ['invite','kitchen','menu','date','final'];
+function show(name){
+  sections.forEach(s => $(s).classList.toggle('hidden', s !== name));
+  window.scrollTo(0,0);
 }
-no.addEventListener('pointerenter',escapeNo);
-no.addEventListener('touchstart',e=>{e.preventDefault();escapeNo()},{passive:false});
-no.addEventListener('click',e=>{e.preventDefault();escapeNo()});
-yes.addEventListener('click',()=>{
- invite.classList.add('hidden');success.classList.remove('hidden');
- for(let i=0;i<18;i++){const h=document.createElement('span');h.className='heart';h.textContent=Math.random()>.5?'♥':'♡';h.style.left=Math.random()*100+'vw';h.style.animationDelay=Math.random()*5+'s';h.style.fontSize=(12+Math.random()*20)+'px';document.body.appendChild(h);}
+
+const bgm = $('bgm'), mBtn = $('music');
+let playing = false;
+bgm.addEventListener('loadedmetadata', () => mBtn.classList.remove('hidden'));
+bgm.addEventListener('canplay', () => mBtn.classList.remove('hidden'));
+function startMusic(){
+  bgm.preload = 'auto';
+  bgm.play().then(() => { playing = true; mBtn.textContent = '🎵'; mBtn.classList.remove('hidden'); }).catch(() => {});
+}
+mBtn.onclick = () => {
+  if (playing) { bgm.pause(); playing = false; mBtn.textContent = '🔇'; }
+  else { bgm.play().then(() => { playing = true; mBtn.textContent = '🎵'; }).catch(() => {}); }
+};
+
+const no = $('no');
+function escapeNo(e){
+  if (e) e.preventDefault();
+  const w = window.innerWidth - no.offsetWidth - 16;
+  const h = window.innerHeight - no.offsetHeight - 16;
+  no.style.position = 'fixed';
+  no.style.left = Math.max(8, Math.random() * w) + 'px';
+  no.style.top = Math.max(8, Math.random() * h) + 'px';
+}
+no.addEventListener('mouseenter', escapeNo);
+no.addEventListener('touchstart', escapeNo, {passive:false});
+no.addEventListener('click', escapeNo);
+
+function heart(){
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.textContent = '♥';
+  h.style.left = Math.random() * 100 + 'vw';
+  h.style.fontSize = (12 + Math.random() * 22) + 'px';
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 9000);
+}
+setInterval(heart, 900);
+
+const MENU = {
+  fast: { title:'Фастфуд', items:[
+    ['🍔','Бургер'],['🍟','Картошка фри'],['🍕','Пицца'],
+    ['🌭','Хот-дог'],['🍗','Наггетсы'],['🥤','Милкшейк']
+  ]},
+  jp: { title:'Японская кухня', items:[
+    ['🍣','Суши'],['🍱','Роллы'],['🍜','Рамен'],
+    ['🍤','Темпура'],['🥟','Гёдза'],['🍡','Моти']
+  ]}
+};
+let kitchen = null, chosen = new Set();
+
+$('yes').onclick = () => { startMusic(); show('kitchen'); };
+
+document.querySelectorAll('[data-k]').forEach(el => {
+  el.onclick = () => {
+    kitchen = el.dataset.k;
+    chosen.clear();
+    $('menuTitle').textContent = MENU[kitchen].title;
+    const box = $('dishes');
+    box.innerHTML = '';
+    MENU[kitchen].items.forEach(([emoji, name]) => {
+      const d = document.createElement('div');
+      d.className = 'opt';
+      d.innerHTML = '<span class="e">' + emoji + '</span>' + name;
+      d.onclick = () => {
+        if (chosen.has(name)) { chosen.delete(name); d.classList.remove('on'); }
+        else { chosen.add(name); d.classList.add('on'); }
+        $('toDate').disabled = chosen.size === 0;
+      };
+      box.appendChild(d);
+    });
+    $('toDate').disabled = true;
+    show('menu');
+  };
 });
-document.getElementById('date').addEventListener('change',e=>{
- const d=e.target.value;if(!d)return;
- const [y,m,day]=d.split('-');document.getElementById('dateNote').textContent=`Записано: ${day}.${m}.${y} ♥`;
-});
+
+$('back').onclick = () => show('kitchen');
+$('toDate').onclick = () => show('date');
+
+const dInput = $('d');
+dInput.min = new Date().toISOString().slice(0,10);
+dInput.addEventListener('input', () => { $('done').disabled = !dInput.value; });
+
+function niceDate(v){
+  const [y,m,d] = v.split('-');
+  return d + '.' + m + '.' + y;
+}
+
+let message = '';
+$('done').onclick = () => {
+  message = 'Да, согласна! 💕\nКухня: ' + MENU[kitchen].title +
+            '\nБлюда: ' + [...chosen].join(', ') +
+            '\nКогда: ' + niceDate(dInput.value) + ' в ' + ($('t').value || '19:00');
+  $('sum').innerHTML = message.split('\n').slice(1).map(l => {
+    const i = l.indexOf(':');
+    return '<b>' + l.slice(0,i) + ':</b>' + l.slice(i+1);
+  }).join('<br>');
+  show('final');
+  for (let i = 0; i < 14; i++) setTimeout(heart, i * 120);
+};
+
+$('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(message);
+    $('copied').textContent = 'Скопировано — отправь мне в чат 💌';
+  } catch (e) {
+    $('copied').textContent = 'Не получилось скопировать, просто сделай скриншот 📸';
+  }
+};
 </script>
 </body>
 </html>
